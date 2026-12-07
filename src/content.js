@@ -118,7 +118,7 @@
     let L = lenses.get(el);
     if (!L) lenses.set(el, (L = newFilter()));
     if (L.filter.ownerDocument !== document || !L.filter.isConnected) { dropLens(el); lenses.set(el, (L = newFilter())); }
-    const e = Math.max(6, Math.min(18, Math.min(w, h) * .22));
+    const e = Math.max(8, Math.min(24, Math.min(w, h) * .3));
     const key = [w, h, r, e].join();
     if (key !== L.key) {
       L.key = key;
@@ -127,7 +127,7 @@
         n.setAttribute("width", w); n.setAttribute("height", h);
       }
       L.img.setAttribute("href", lensMap(w, h, r, e));
-      L.disp.setAttribute("scale", (-e * 2).toFixed(1));
+      L.disp.setAttribute("scale", (-e * 2.6).toFixed(1));
     }
     // frameworks may rewrite the style attribute, so check every time
     const v = `url(#${L.id})`;
