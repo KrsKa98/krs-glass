@@ -1,0 +1,13 @@
+{
+  "name": { "message": "Krs Glass: Liquid Glass for every website" },
+  "description": { "message": "Turns the bars, buttons and menus of any website into real iOS 26 Liquid Glass, with edges that bend the light." },
+  "toggleSite": { "message": "Turn Liquid Glass on or off for this site" },
+  "onThisSite": { "message": "On this site" },
+  "unavailable": { "message": "Not available on this page" },
+  "appleFont": { "message": "Apple system font" },
+  "refraction": { "message": "Edge refraction" },
+  "everywhere": { "message": "All websites" },
+  "shortcut": { "message": "Shortcut" },
+  "reloadHint": { "message": "Some changes show fully after a reload." },
+  "source": { "message": "Open source on GitHub" }
+}

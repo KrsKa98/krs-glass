@@ -1,0 +1,13 @@
+{
+  "name": { "message": "Krs Glass：把每个网站变成液态玻璃" },
+  "description": { "message": "把任何网站的导航栏、按钮和菜单变成真正的 iOS 26 液态玻璃，边缘会弯折光线。" },
+  "toggleSite": { "message": "在当前网站开启或关闭液态玻璃" },
+  "onThisSite": { "message": "在此网站开启" },
+  "unavailable": { "message": "这个页面不能使用" },
+  "appleFont": { "message": "苹果系统字体" },
+  "refraction": { "message": "边缘折射" },
+  "everywhere": { "message": "所有网站" },
+  "shortcut": { "message": "快捷键" },
+  "reloadHint": { "message": "部分改动刷新页面后才完整显示。" },
+  "source": { "message": "GitHub 开源" }
+}

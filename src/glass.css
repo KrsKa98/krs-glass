@@ -1,0 +1,112 @@
+/* Krs Glass: Liquid Glass for any website.
+ * Everything is scoped to html[data-kg], which content.js sets only while the
+ * extension is on for the site, so turning it off restores the page exactly.
+ * Material values follow Krs UI (github.com/KrsKa98/krs-ui), tuned a little
+ * denser because websites scroll text, not just photos, under their bars. */
+
+html[data-kg],
+html[data-kg] [data-kg-tone="light"] {
+  --kg-fill: rgba(255, 255, 255, .5);
+  --kg-fill-strong: rgba(255, 255, 255, .74);
+  --kg-blur: 7px;
+  --kg-blur-strong: 22px;
+  --kg-sat: 190%;
+  --kg-tone: 1.06;
+  --kg-inner: inset 0 1px 0 rgba(255, 255, 255, .75), inset 0 0 14px rgba(255, 255, 255, .35), inset 0 -1px 1px rgba(0, 0, 0, .04);
+  --kg-rim: linear-gradient(135deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .35) 30%, rgba(255, 255, 255, .08) 62%, rgba(255, 255, 255, .45));
+  --kg-edge: rgba(0, 0, 0, .07);
+  --kg-shadow: 0 8px 28px rgba(0, 0, 0, .12), 0 1px 3px rgba(0, 0, 0, .06);
+  --kg-field: rgba(118, 118, 128, .12);
+}
+html[data-kg][data-kg-dark],
+html[data-kg] [data-kg-tone="dark"] {
+  --kg-fill: rgba(28, 28, 30, .5);
+  --kg-fill-strong: rgba(40, 40, 44, .74);
+  --kg-tone: .9;
+  --kg-inner: inset 0 1px 0 rgba(255, 255, 255, .2), inset 0 0 14px rgba(255, 255, 255, .07), inset 0 -1px 1px rgba(0, 0, 0, .2);
+  --kg-rim: linear-gradient(135deg, rgba(255, 255, 255, .42), rgba(255, 255, 255, .12) 30%, rgba(255, 255, 255, .03) 62%, rgba(255, 255, 255, .16));
+  --kg-edge: rgba(255, 255, 255, .05);
+  --kg-shadow: 0 10px 34px rgba(0, 0, 0, .5);
+  --kg-field: rgba(118, 118, 128, .24);
+}
+
+/* ── Bars: the site's own header or bottom bar stays where it is; its solid
+ * background is cleared and a floating glass capsule is drawn behind its
+ * content (::before = the glass, ::after = the specular rim). ── */
+html[data-kg] [data-kg-bar],
+html[data-kg] [data-kg-clear] {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[data-kg] [data-kg-bar]::before,
+html[data-kg] [data-kg-bar]::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: var(--kg-inset, 6px 10px) !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  border-radius: var(--kg-r, 24px) !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+html[data-kg] [data-kg-bar]::before {
+  background: var(--kg-fill) !important;
+  -webkit-backdrop-filter: var(--kg-lens,) blur(var(--kg-blur)) saturate(var(--kg-sat)) brightness(var(--kg-tone)) !important;
+  backdrop-filter: var(--kg-lens,) blur(var(--kg-blur)) saturate(var(--kg-sat)) brightness(var(--kg-tone)) !important;
+  box-shadow: var(--kg-inner), var(--kg-shadow), 0 0 0 .5px var(--kg-edge) !important;
+}
+/* 1px rim, bright top-left and fading bottom-right, cut out with a mask */
+html[data-kg] [data-kg-bar]::after {
+  padding: 1px !important;
+  background: var(--kg-rim) !important;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
+  -webkit-mask-composite: xor !important;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0) !important;
+}
+
+/* ── Floating panels: menus, popovers, dialogs ── */
+html[data-kg] [data-kg-panel] {
+  background: var(--kg-fill-strong) !important;
+  -webkit-backdrop-filter: var(--kg-lens,) blur(var(--kg-blur-strong)) saturate(var(--kg-sat)) brightness(var(--kg-tone)) !important;
+  backdrop-filter: var(--kg-lens,) blur(var(--kg-blur-strong)) saturate(var(--kg-sat)) brightness(var(--kg-tone)) !important;
+  border-color: transparent !important;
+  border-radius: var(--kg-r, 22px) !important;
+  box-shadow: var(--kg-inner), 0 18px 50px rgba(0, 0, 0, .18), 0 0 0 .5px var(--kg-edge) !important;
+}
+html[data-kg] [data-kg-panel][data-kg-tone="dark"] {
+  box-shadow: var(--kg-inner), 0 18px 50px rgba(0, 0, 0, .55), 0 0 0 .5px var(--kg-edge) !important;
+}
+html[data-kg] [data-kg-panel] [data-kg-clear] { border-radius: inherit; }
+
+/* ── Controls ── */
+html[data-kg] [data-kg-pill] { border-radius: 999px !important; }
+html[data-kg] [data-kg-field] {
+  border-radius: 999px !important;
+  border-color: transparent !important;
+  background-color: var(--kg-field) !important;
+  box-shadow: none !important;
+  outline-offset: 2px;
+}
+html[data-kg] [data-kg-field-inner] {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* ── Apple system font. Icon fonts and code keep their own families. ── */
+html[data-kg][data-kg-font] body,
+html[data-kg][data-kg-font] body :is(h1, h2, h3, h4, h5, h6, p, a, span, div, li, dt, dd, td, th, label, button, input, textarea, select, strong, em, b, small, caption, figcaption, blockquote, yt-formatted-string):not(:is([class*="icon" i], [class*="material" i], [class*="symbol" i], [class*="glyph" i], [class^="fa"], [class*=" fa-"], [class*="codicon"], [aria-hidden="true"], i, code, pre, kbd, samp)) {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif !important;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  html[data-kg] [data-kg-bar]::before { background: var(--kg-fill-strong) !important; }
+}

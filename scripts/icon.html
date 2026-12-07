@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:512px;height:512px;background:transparent;overflow:hidden}
+.tile{position:absolute;inset:16px;border-radius:23%;overflow:hidden;
+  background:
+    radial-gradient(60% 60% at 22% 20%, #5ac8fa 0%, transparent 70%),
+    radial-gradient(55% 55% at 85% 30%, #af52de 0%, transparent 72%),
+    radial-gradient(70% 60% at 70% 95%, #ff2d55 0%, transparent 70%),
+    radial-gradient(60% 60% at 10% 90%, #ff9500 0%, transparent 70%),
+    #5856d6}
+.stripe{position:absolute;left:-10%;right:-10%;height:46px;background:rgba(255,255,255,.55);border-radius:30px;filter:blur(1px)}
+.glass{position:absolute;left:62px;right:62px;top:176px;height:160px;border-radius:80px;
+  background:rgba(255,255,255,.18);
+  backdrop-filter:url(#lens) blur(2px) saturate(170%) brightness(1.12);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.85), inset 0 0 26px rgba(255,255,255,.45), 0 18px 40px rgba(40,0,90,.35)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:3px;
+  background:linear-gradient(135deg,#fff,rgba(255,255,255,.4) 30%,rgba(255,255,255,.08) 62%,rgba(255,255,255,.6));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor}
+</style></head><body>
+<div class="tile">
+  <div class="stripe" style="top:150px;transform:rotate(-16deg)"></div>
+  <div class="stripe" style="top:268px;transform:rotate(-16deg);background:rgba(255,255,255,.35)"></div>
+</div>
+<div class="glass"></div>
+<svg width="0" height="0" style="position:absolute"><filter id="lens" x="0" y="0" width="388" height="160" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feImage id="map" result="map" preserveAspectRatio="none" x="0" y="0" width="388" height="160"/>
+<feDisplacementMap in="SourceGraphic" in2="map" scale="-70" xChannelSelector="R" yChannelSelector="B"/></filter></svg>
+<script>
+const w=388,h=160,r=80,e=34;
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><linearGradient id="x"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#f00"/></linearGradient><linearGradient id="y" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#00f"/></linearGradient><filter id="b"><feGaussianBlur stdDeviation="${e/2.4}"/></filter></defs><rect width="${w}" height="${h}" fill="#000"/><rect width="${w}" height="${h}" rx="${r}" fill="url(#x)"/><rect width="${w}" height="${h}" rx="${r}" fill="url(#y)" style="mix-blend-mode:screen"/><rect x="${e}" y="${e}" width="${w-2*e}" height="${h-2*e}" rx="${r-e}" fill="rgb(128,0,128)" filter="url(#b)"/></svg>`;
+document.getElementById("map").setAttribute("href","data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg));
+</script>
+</body></html>
