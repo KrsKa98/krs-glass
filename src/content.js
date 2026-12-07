@@ -75,7 +75,7 @@
   });
 
   function lensMap(w, h, r, e) {
-    const blur = (e / 3).toFixed(2);
+    const blur = (e / 2.4).toFixed(2);
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">` +
       `<defs><linearGradient id="x"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#f00"/></linearGradient>` +
       `<linearGradient id="y" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#00f"/></linearGradient>` +
@@ -114,12 +114,11 @@
   }
   // w, h, r: size and corner radius of the glass shape the lens sits on
   function setLens(el, w, h, r) {
-    if (!lensOn() || w < 24 || h < 16) { dropLens(el); return 0; }
+    if (!lensOn() || w < 24 || h < 16) return dropLens(el);
     let L = lenses.get(el);
     if (!L) lenses.set(el, (L = newFilter()));
     if (L.filter.ownerDocument !== document || !L.filter.isConnected) { dropLens(el); lenses.set(el, (L = newFilter())); }
-    // a thin rim only: the middle of the glass stays sharp, like iOS
-    const e = Math.max(5, Math.min(12, Math.min(w, h) * .14));
+    const e = Math.max(6, Math.min(16, Math.min(w, h) * .2));
     const key = [w, h, r, e].join();
     if (key !== L.key) {
       L.key = key;
@@ -128,12 +127,11 @@
         n.setAttribute("width", w); n.setAttribute("height", h);
       }
       L.img.setAttribute("href", lensMap(w, h, r, e));
-      L.disp.setAttribute("scale", (-e * 2.4).toFixed(1));
+      L.disp.setAttribute("scale", (-e * 2.2).toFixed(1));
     }
     // frameworks may rewrite the style attribute, so check every time
     const v = `url(#${L.id})`;
     if (el.style.getPropertyValue("--kg-lens") !== v) el.style.setProperty("--kg-lens", v);
-    return e;
   }
   function dropLens(el) {
     const L = lenses.get(el);
@@ -215,11 +213,7 @@
     if (bar.style.getPropertyValue("--kg-inset") !== inset) bar.style.setProperty("--kg-inset", inset);
     bar.style.setProperty("--kg-r", rad + "px");
     setTone(bar);
-    // Bars refract only in a ring at the rim (::after). Chrome renders SVG
-    // backdrop filters at 1x, so on Retina the middle stays sharp this way.
-    const e = setLens(bar, w, h, rad);
-    const ring = e ? Math.round(e * 1.6) + "px" : "0px";
-    if (bar.style.getPropertyValue("--kg-ring") !== ring) bar.style.setProperty("--kg-ring", ring);
+    setLens(bar, w, h, rad);
     clearBehind(bar, r);
   }
 
@@ -258,7 +252,7 @@
     dropLens(bar);
     bar.removeAttribute("data-kg-bar");
     bar.removeAttribute("data-kg-tone");
-    for (const p of ["--kg-inset", "--kg-r", "--kg-ring", ...(madeStyles.get(bar) || [])]) bar.style.removeProperty(p);
+    for (const p of ["--kg-inset", "--kg-r", ...(madeStyles.get(bar) || [])]) bar.style.removeProperty(p);
     madeStyles.delete(bar);
     for (const d of bar.querySelectorAll("[data-kg-clear]")) d.removeAttribute("data-kg-clear");
   }

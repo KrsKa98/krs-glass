@@ -8,13 +8,13 @@ html[data-kg],
 html[data-kg] [data-kg-tone="light"] {
   --kg-fill: rgba(255, 255, 255, .2);
   --kg-fill-strong: rgba(255, 255, 255, .74);
-  --kg-blur: 1px;
+  --kg-blur: 2px;
   --kg-blur-strong: 22px;
   --kg-sat: 180%;
   --kg-tone: 1.1;
   --kg-inner: inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 0 18px rgba(255, 255, 255, .45), inset 0 -1px 1px rgba(0, 0, 0, .05);
   --kg-rim: linear-gradient(135deg, #fff, rgba(255, 255, 255, .55) 30%, rgba(255, 255, 255, .15) 62%, rgba(255, 255, 255, .7));
-  --kg-hi: inset 1.5px 1.5px 0 -.5px rgba(255, 255, 255, .95), inset -1px -1px 0 -.25px rgba(255, 255, 255, .35);
+  --kg-rim-w: 1.5px;
   --kg-edge: rgba(0, 0, 0, .1);
   --kg-shadow: 0 10px 30px rgba(0, 0, 0, .16), 0 2px 6px rgba(0, 0, 0, .08);
   --kg-field: rgba(118, 118, 128, .12);
@@ -27,7 +27,6 @@ html[data-kg] [data-kg-tone="dark"] {
   --kg-inner: inset 0 1px 0 rgba(255, 255, 255, .2), inset 0 0 14px rgba(255, 255, 255, .07), inset 0 -1px 1px rgba(0, 0, 0, .2);
   --kg-rim: linear-gradient(135deg, rgba(255, 255, 255, .6), rgba(255, 255, 255, .2) 30%, rgba(255, 255, 255, .05) 62%, rgba(255, 255, 255, .28));
   --kg-edge: rgba(255, 255, 255, .05);
-  --kg-hi: inset 1.5px 1.5px 0 -.5px rgba(255, 255, 255, .45), inset -1px -1px 0 -.25px rgba(255, 255, 255, .14);
   --kg-shadow: 0 10px 34px rgba(0, 0, 0, .5);
   --kg-field: rgba(118, 118, 128, .24);
 }
@@ -59,20 +58,16 @@ html[data-kg] [data-kg-bar]::after {
   opacity: 1 !important;
   visibility: visible !important;
 }
-/* ::before is the glass itself: no SVG filter, so what is behind stays sharp,
- * with a specular highlight bright at the top left and faint at the bottom right */
 html[data-kg] [data-kg-bar]::before {
   background: var(--kg-fill) !important;
-  -webkit-backdrop-filter: blur(var(--kg-blur)) saturate(var(--kg-sat)) brightness(var(--kg-tone)) !important;
-  backdrop-filter: blur(var(--kg-blur)) saturate(var(--kg-sat)) brightness(var(--kg-tone)) !important;
-  box-shadow: var(--kg-hi), var(--kg-inner), var(--kg-shadow), 0 0 0 .5px var(--kg-edge) !important;
+  -webkit-backdrop-filter: var(--kg-lens,) blur(var(--kg-blur)) saturate(var(--kg-sat)) brightness(var(--kg-tone)) !important;
+  backdrop-filter: var(--kg-lens,) blur(var(--kg-blur)) saturate(var(--kg-sat)) brightness(var(--kg-tone)) !important;
+  box-shadow: var(--kg-inner), var(--kg-shadow), 0 0 0 .5px var(--kg-edge) !important;
 }
-/* ::after is the lens: a ring at the rim that bends what is behind it */
+/* 1px rim, bright top-left and fading bottom-right, cut out with a mask */
 html[data-kg] [data-kg-bar]::after {
-  padding: var(--kg-ring, 0px) !important;
-  background: none !important;
-  -webkit-backdrop-filter: var(--kg-lens, none) !important;
-  backdrop-filter: var(--kg-lens, none) !important;
+  padding: var(--kg-rim-w, 1.5px) !important;
+  background: var(--kg-rim) !important;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
   -webkit-mask-composite: xor !important;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0) !important;
