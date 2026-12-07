@@ -4,6 +4,8 @@
 
 <p align="center"><a href="README.md">English</a></p>
 
+<p align="center"><img src="docs/demo.webp" alt="在 YouTube、Reddit 和 MDN 上按 Alt+G 切换 Krs Glass：顶栏变成悬浮玻璃胶囊，页面从下面滚过" width="760"></p>
+
 <p align="center"><img src="docs/compare.jpg" alt="YouTube 和 MDN 开启 Krs Glass 前后对比：实心顶栏变成悬浮的玻璃胶囊，边缘弯折下面滚过的缩略图和文字" width="760"></p>
 
 苹果把自家所有界面都重做了一遍，网页却没跟上。Krs Glass 在你自己的浏览器里补上这一步：它是一个 Chrome 插件，把任何网站的悬浮层重做成真正的液态玻璃。

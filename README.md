@@ -4,6 +4,8 @@
 
 <p align="center"><a href="README.zh-CN.md">中文</a></p>
 
+<p align="center"><img src="docs/demo.webp" alt="Krs Glass toggled with Alt+G on YouTube, Reddit and MDN: the top bar turns into a floating glass capsule and the page scrolls under it" width="760"></p>
+
 <p align="center"><img src="docs/compare.jpg" alt="YouTube and MDN before and after Krs Glass: the solid top bar becomes a floating glass capsule whose edges bend the thumbnails and text scrolling under it" width="760"></p>
 
 Apple redesigned every screen it makes. The web did not get the memo. Krs Glass fixes that from your side of the screen: it is a Chrome extension that rebuilds the floating layers of any site in real Liquid Glass.
