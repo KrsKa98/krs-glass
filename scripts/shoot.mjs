@@ -34,6 +34,7 @@ const shot = async file => {
   writeFileSync(file, Buffer.from(data, "base64"));
 };
 
+const K = process.env.K || 1;
 const glassCss = readFileSync(join(ROOT, "src/glass.css"), "utf8");
 const content = readFileSync(join(ROOT, "src/content.js"), "utf8");
 const inject = `(() => {
@@ -46,6 +47,7 @@ const inject = `(() => {
   window.__kgSet = o => chrome.storage.sync.set(o);
   const st = document.createElement("style"); st.id = "kg-css"; st.textContent = ${JSON.stringify(glassCss)};
   document.documentElement.append(st);
+  window.__kgK = ${K};
   ${content}
 })()`;
 
@@ -57,7 +59,7 @@ try {
   await new Promise(r => ws.addEventListener("open", r, { once: true }));
   ws.addEventListener("message", e => { const m = JSON.parse(e.data); if (m.id && pending.has(m.id)) { const p = pending.get(m.id); pending.delete(m.id); m.error ? p.rej(new Error(m.error.message)) : p.res(m.result); } });
   await send("Page.enable"); await send("Runtime.enable");
-  await send("Emulation.setDeviceMetricsOverride", { width: W, height: H, deviceScaleFactor: 1, mobile: W < 600 });
+  await send("Emulation.setDeviceMetricsOverride", { width: W, height: H, deviceScaleFactor: +process.env.DPR || 1, mobile: W < 600 });
   const ua = (await send("Browser.getVersion")).userAgent.replace("HeadlessChrome", "Chrome");
   await send("Emulation.setUserAgentOverride", { userAgent: ua, acceptLanguage: "en-US,en" });
   if (process.env.DARK) await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "dark" }] });
@@ -81,6 +83,7 @@ try {
         cleared: document.querySelectorAll("[data-kg-clear]").length,
         lens: !!document.querySelector("[data-kg-bar]")?.style.getPropertyValue("--kg-lens"),
         dark: document.documentElement.hasAttribute("data-kg-dark"),
+        ring: (() => { const b = document.querySelector("[data-kg-bar]"); if (!b) return null; const a = getComputedStyle(b, "::after"); return [b.style.getPropertyValue("--kg-ring"), a.paddingTop, a.backdropFilter, a.maskComposite || a.webkitMaskComposite, a.maskImage.slice(0, 60)]; })(),
       })`);
       console.log(name, JSON.stringify(info));
     } catch (err) {
